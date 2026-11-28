@@ -1,0 +1,25 @@
+.edit-rx-card {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.current-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+}
+
+.edit-rx-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

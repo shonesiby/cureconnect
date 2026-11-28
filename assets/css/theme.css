@@ -1,0 +1,861 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Serene Azure & Frosted Sky Palette (inspired by target design) */
+  --sky-800: #335f8a;
+  --sky-700: #4674a0;
+  --sky-600: #5988b5;
+  --sky-500: #6c9ac5;
+  --sky-400: #8fb5d9;
+  --sky-200: #d5e5f4;
+  --sky-50:  #f4f8fc;
+
+  /* Neutrals */
+  --ink-900: #111827;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+  --border-light: rgba(15, 23, 42, 0.08);
+  --border-med: rgba(15, 23, 42, 0.14);
+
+  /* Surfaces */
+  --surface-white: #ffffff;
+  --surface-soft: #f6f9fc;
+
+  /* Status Colors */
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-dot: #10b981;
+  --warning-bg: #fffbeb;
+  --warning-text: #b45309;
+  --warning-dot: #f59e0b;
+  --info-bg: #eff6ff;
+  --info-text: #1d4ed8;
+  --info-dot: #3b82f6;
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --danger-dot: #ef4444;
+
+  /* Radii & Shadows */
+  --radius-shell: 26px;
+  --radius-card: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 9999px;
+  --shadow-shell: 0 28px 70px rgba(20, 48, 78, 0.16);
+  --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 14px 34px rgba(45, 92, 138, 0.12);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  background: #edf2f7;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--sky-700);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================================
+   Outer Atmospheric Canvas & Rounded Viewport Shell
+   ========================================================= */
+.cc-stage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #5684af 0%, #7ea5ca 320px, #eef3f8 580px, #f7f9fc 100%);
+  padding: 20px;
+}
+
+.cc-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  background: var(--surface-white);
+  border-radius: var(--radius-shell);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-shell);
+  overflow: hidden;
+}
+
+/* =========================================================
+   Floating Pill Top Navigation (Shared Across Portals)
+   ========================================================= */
+.cc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 32px;
+  position: relative;
+  z-index: 30;
+}
+
+.cc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.cc-brand:hover {
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+.cc-brand svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.cc-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: var(--radius-pill);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cc-nav-pill a {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.cc-nav-pill a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cc-nav-pill a.active {
+  background: #ffffff;
+  color: var(--ink-900);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.10);
+}
+
+.cc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-hamburger {
+  display: none;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* =========================================================
+   Signature Pill Buttons with Circular Icon Badge
+   ========================================================= */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-pill:hover {
+  transform: translateY(-1px);
+}
+
+.btn-pill .btn-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-pill:hover .btn-circle {
+  transform: translateX(2px);
+}
+
+.btn-pill-glass {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+}
+
+.btn-pill-glass:hover {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.btn-pill-glass .btn-circle {
+  background: #ffffff;
+  color: var(--ink-900);
+}
+
+.btn-pill-white {
+  background: #ffffff;
+  color: var(--ink-900);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+
+.btn-pill-white:hover {
+  background: #f8fafc;
+  color: var(--ink-900);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+}
+
+.btn-pill-white .btn-circle {
+  background: var(--ink-900);
+  color: #ffffff;
+}
+
+.btn-pill-dark {
+  background: var(--ink-900);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+
+.btn-pill-dark:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.btn-pill-dark .btn-circle {
+  background: #ffffff;
+  color: var(--ink-900);
+}
+
+.btn-pill-azure {
+  background: var(--sky-700);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(51, 95, 138, 0.22);
+}
+
+.btn-pill-azure:hover {
+  background: var(--sky-800);
+  color: #ffffff;
+}
+
+.btn-pill-azure .btn-circle {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Compact standard buttons for forms & tables */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.cc-btn-primary {
+  background: var(--ink-900);
+  color: #ffffff;
+}
+
+.cc-btn-primary:hover {
+  background: var(--sky-800);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cc-btn-azure {
+  background: var(--sky-700);
+  color: #ffffff;
+}
+
+.cc-btn-azure:hover {
+  background: var(--sky-800);
+  color: #ffffff;
+}
+
+.cc-btn-secondary {
+  background: var(--surface-soft);
+  color: var(--ink-700);
+  border-color: var(--border-med);
+}
+
+.cc-btn-secondary:hover {
+  background: var(--sky-50);
+  color: var(--ink-900);
+  border-color: var(--sky-500);
+}
+
+.cc-btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: rgba(185, 28, 28, 0.18);
+}
+
+.cc-btn-danger:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cc-btn-sm {
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+
+/* =========================================================
+   Tag Pill Badge (• Category Label)
+   ========================================================= */
+.cc-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+}
+
+.cc-tag-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-block;
+}
+
+.cc-tag-pill.light {
+  background: var(--sky-50);
+  border-color: var(--sky-200);
+  color: var(--sky-800);
+  backdrop-filter: none;
+}
+
+.cc-tag-pill.light::before {
+  background: var(--sky-700);
+}
+
+/* =========================================================
+   Portal Header Banner (Admin / Customer / Pharmacist / Courier)
+   ========================================================= */
+.cc-portal-hero {
+  position: relative;
+  background:
+    linear-gradient(125deg, rgba(44, 83, 122, 0.88) 0%, rgba(74, 122, 168, 0.78) 55%, rgba(114, 159, 200, 0.85) 100%),
+    url('../images/auth-sky-bg.jpg') center/cover no-repeat;
+  color: #ffffff;
+  padding-bottom: 36px;
+}
+
+.cc-portal-hero-inner {
+  padding: 8px 36px 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cc-portal-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.cc-portal-subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14.5px;
+  max-width: 600px;
+}
+
+/* =========================================================
+   Portal Workspace Body, Cards, Grids, Tables & Forms
+   ========================================================= */
+.cc-workspace {
+  padding: 32px 36px 44px;
+  background: var(--surface-white);
+}
+
+.cc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.cc-section-head h2,
+.cc-section-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-900);
+}
+
+.cc-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.cc-card-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.cc-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cc-stat-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cc-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--sky-200);
+}
+
+.cc-stat-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.cc-stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink-900);
+  letter-spacing: -0.02em;
+}
+
+.cc-action-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  color: var(--ink-900);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.cc-action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--sky-400);
+  color: var(--ink-900);
+}
+
+.cc-action-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--sky-50);
+  color: var(--sky-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.cc-action-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--ink-900);
+}
+
+.cc-action-desc {
+  font-size: 13.5px;
+  color: var(--ink-500);
+  margin: 0;
+}
+
+.cc-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sky-700);
+}
+
+/* =========================================================
+   Status Badges
+   ========================================================= */
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cc-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.cc-badge-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.cc-badge-success::before { background: var(--success-dot); }
+
+.cc-badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.cc-badge-warning::before { background: var(--warning-dot); }
+
+.cc-badge-info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+.cc-badge-info::before { background: var(--info-dot); }
+
+.cc-badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+.cc-badge-danger::before { background: var(--danger-dot); }
+
+.cc-badge-neutral {
+  background: var(--surface-soft);
+  color: var(--ink-700);
+  border: 1px solid var(--border-light);
+}
+.cc-badge-neutral::before { background: var(--ink-400); }
+
+/* =========================================================
+   Alerts / Feedback Banners
+   ========================================================= */
+.cc-alert {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cc-alert-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.cc-alert-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.cc-alert-info {
+  background: var(--sky-50);
+  color: var(--sky-800);
+  border: 1px solid var(--sky-200);
+}
+
+/* =========================================================
+   Tables
+   ========================================================= */
+.cc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.cc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.cc-table thead th {
+  background: var(--surface-soft);
+  color: var(--ink-500);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  white-space: nowrap;
+}
+
+.cc-table tbody td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--ink-700);
+  vertical-align: middle;
+}
+
+.cc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cc-table tbody tr:hover {
+  background: #fafcff;
+}
+
+/* =========================================================
+   Modern Forms & Inputs
+   ========================================================= */
+.cc-form-group {
+  margin-bottom: 18px;
+}
+
+.cc-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+}
+
+.cc-input,
+.cc-select,
+.cc-textarea {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-900);
+  background: var(--surface-white);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-input:focus,
+.cc-select:focus,
+.cc-textarea:focus {
+  border-color: var(--sky-600);
+  box-shadow: 0 0 0 3px rgba(70, 116, 160, 0.14);
+}
+
+.cc-input-pill {
+  border-radius: var(--radius-pill);
+  padding: 11px 18px;
+}
+
+.cc-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.cc-filter-bar .cc-input,
+.cc-filter-bar .cc-select {
+  width: auto;
+  min-width: 190px;
+  flex: 1 1 190px;
+}
+
+/* =========================================================
+   Portal Footer
+   ========================================================= */
+.cc-portal-footer {
+  padding: 20px 36px;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+/* =========================================================
+   Responsive Adjustments
+   ========================================================= */
+@media (max-width: 960px) {
+  .cc-stage {
+    padding: 10px;
+  }
+
+  .cc-topbar {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+
+  .cc-hamburger {
+    display: inline-flex;
+  }
+
+  .cc-nav-pill {
+    display: none;
+    width: 100%;
+    order: 3;
+    border-radius: 20px;
+    padding: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-nav-pill.open {
+    display: flex;
+  }
+
+  .cc-nav-pill a {
+    text-align: center;
+  }
+
+  .cc-portal-hero-inner,
+  .cc-workspace,
+  .cc-portal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* =========================================================
+   Shared Admin Entity Form Layout
+   ========================================================= */
+.admin-form-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.admin-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-form-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .admin-form-pair {
+    grid-template-columns: 1fr;
+  }
+}

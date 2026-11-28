@@ -1,0 +1,17 @@
+# Local secrets & environment files
+includes/secrets.php
+.env
+.env.*
+
+# Personal / runtime prescription uploads (keep only sample seed prescriptions)
+uploads/prescriptions/*
+!uploads/prescriptions/1754442240_prescription.png
+!uploads/prescriptions/1754559038_prescription.png
+!uploads/prescriptions/1755580810_prescription.png
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

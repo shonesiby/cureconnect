@@ -1,0 +1,23 @@
+.assign-wrap {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.customer-preview-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-700);
+}
+
+.assign-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

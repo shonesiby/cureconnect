@@ -1,0 +1,56 @@
+.rx-history-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rx-hist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.rx-hist-head h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink-900);
+}
+
+.rx-hist-date {
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+.rx-assigned-list {
+  margin-top: 14px;
+}
+
+.rx-assigned-list strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.rx-assigned-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.rx-assigned-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--ink-700);
+}

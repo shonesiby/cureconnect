@@ -1,0 +1,75 @@
+.med-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.med-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.rx-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.inv-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  padding: 4px;
+}
+
+.inv-no-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sky-400);
+}
+
+.stock-inline-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stock-input {
+  width: 72px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .med-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .med-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .med-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

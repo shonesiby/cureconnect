@@ -1,0 +1,13 @@
+.status-card-wrap {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.status-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

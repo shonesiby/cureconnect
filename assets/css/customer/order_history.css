@@ -1,0 +1,59 @@
+.orders-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.order-card-head h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink-900);
+}
+
+.order-date {
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+.order-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.order-totals-bar {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--surface-soft);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink-700);
+}
+
+.order-grand {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--sky-800);
+}
+
+.order-card-foot {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
